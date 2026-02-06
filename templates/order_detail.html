@@ -1,0 +1,62 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Order Details - TerraJewels{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Order Details</h1>
+</section>
+
+<section class="container">
+    <div class="order-detail-container">
+        <div class="order-info-section">
+            <h2>Order #{{ order.order_number }}</h2>
+            <p><strong>Status:</strong> <span class="order-status status-{{ order.status }}">{{ order.get_status_display }}</span></p>
+            <p><strong>Order Date:</strong> {{ order.created_at|date:"d M, Y h:i A" }}</p>
+            <p><strong>Last Updated:</strong> {{ order.updated_at|date:"d M, Y h:i A" }}</p>
+        </div>
+        
+        <div class="order-info-section">
+            <h2>Shipping Information</h2>
+            <p><strong>Name:</strong> {{ order.user_name }}</p>
+            <p><strong>Email:</strong> {{ order.user_email }}</p>
+            <p><strong>Mobile:</strong> {{ order.user_mobile }}</p>
+            <p><strong>Address:</strong> {{ order.shipping_address }}</p>
+            <p><strong>Pincode:</strong> {{ order.pincode }}</p>
+        </div>
+        
+        <div class="order-info-section">
+            <h2>Order Items</h2>
+            <table class="order-items-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items.all %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>₹{{ item.price }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹{{ item.get_total_price }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3"><strong>Total Amount:</strong></td>
+                        <td><strong>₹{{ order.total_amount }}</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        
+        <a href="{% url 'my_orders' %}" class="btn-secondary">Back to Orders</a>
+    </div>
+</section>
+{% endblock %}

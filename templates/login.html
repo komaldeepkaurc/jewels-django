@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - TerraJewels{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-container">
+        <h1>Welcome Back!</h1>
+        <p>Login to your account</p>
+
+        <form method="POST" class="form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <p class="form-footer">
+            Don't have an account? <a href="{% url 'register' %}">Register here</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

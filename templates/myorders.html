@@ -1,0 +1,45 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}My Orders - TerraJewels{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>My Orders</h1>
+    <p>Track your orders (Delivered orders are hidden)</p>
+</section>
+
+<section class="container">
+    {% if orders %}
+    <div class="orders-list">
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-header">
+                <div>
+                    <h3>Order #{{ order.order_number }}</h3>
+                    <p class="order-date">Placed on: {{ order.created_at|date:"d M, Y" }}</p>
+                </div>
+                <span class="order-status status-{{ order.status }}">{{ order.get_status_display }}</span>
+            </div>
+            
+            <div class="order-body">
+                <p><strong>Total Amount:</strong> ₹{{ order.total_amount }}</p>
+                <p><strong>Items:</strong> {{ order.items.count }}</p>
+                <p><strong>Shipping Address:</strong> {{ order.shipping_address }}</p>
+            </div>
+            
+            <div class="order-footer">
+                <a href="{% url 'order_detail' order.id %}" class="btn-small">View Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h2>No active orders!</h2>
+        <p>You haven't placed any orders yet or all your orders have been delivered.</p>
+        <a href="{% url 'collections' %}" class="btn">Start Shopping</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

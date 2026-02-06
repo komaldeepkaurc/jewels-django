@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - TerraJewels{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to TerraJewels</h1>
+        <p>Discover Exquisite Jewelry from Nature's Finest Treasures</p>
+        <a href="{% url 'collections' %}" class="btn">Explore Collections</a>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Featured Collections</h2>
+    
+    {% if products %}
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image-real">
+            {% else %}
+                <div class="product-image">No Image</div>
+            {% endif %}
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description|truncatewords:15 }}</p>
+            <p class="price">₹{{ product.price }}</p>
+            <button class="btn-small">View Details</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p style="text-align: center; color: #666; padding: 40px;">No products available yet. Add products from the admin panel!</p>
+    {% endif %}
+
+    <h2 class="section-title" style="margin-top: 60px;">Why Choose TerraJewels?</h2>
+    <div class="features">
+        <div class="feature-card">
+            <h3>✨ Premium Quality</h3>
+            <p>Handcrafted with the finest materials</p>
+        </div>
+        <div class="feature-card">
+            <h3>🌍 Ethically Sourced</h3>
+            <p>Sustainable and responsible sourcing</p>
+        </div>
+        <div class="feature-card">
+            <h3>💎 Unique Designs</h3>
+            <p>One-of-a-kind pieces for you</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

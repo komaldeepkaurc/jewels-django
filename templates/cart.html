@@ -1,0 +1,78 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart - TerraJewels{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Shopping Cart</h1>
+</section>
+
+<section class="container">
+    {% if cart_items %}
+    <div class="cart-container">
+        <div class="cart-items">
+            {% for item in cart_items %}
+            <div class="cart-item">
+                {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                {% else %}
+                    <div class="cart-item-no-image">No Image</div>
+                {% endif %}
+                
+                <div class="cart-item-details">
+                    <h3>{{ item.product.name }}</h3>
+                    <p class="price">₹{{ item.product.price }}</p>
+                    
+                    <div class="quantity-controls">
+                        <form method="POST" action="{% url 'update_cart' item.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="decrease">
+                            <button type="submit" class="qty-btn">-</button>
+                        </form>
+                        
+                        <span class="quantity">{{ item.quantity }}</span>
+                        
+                        <form method="POST" action="{% url 'update_cart' item.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="increase">
+                            <button type="submit" class="qty-btn">+</button>
+                        </form>
+                    </div>
+                    
+                    <p class="item-total">Subtotal: ₹{{ item.get_total_price }}</p>
+                </div>
+                
+                <a href="{% url 'remove_from_cart' item.id %}" class="remove-btn" onclick="return confirm('Remove this item?')">Remove</a>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="cart-summary">
+            <h2>Order Summary</h2>
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span>₹{{ total }}</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping:</span>
+                <span>Free</span>
+            </div>
+            <hr>
+            <div class="summary-row total">
+                <span>Total:</span>
+                <span>₹{{ total }}</span>
+            </div>
+            <a href="{% url 'checkout' %}" class="btn checkout-btn">Proceed to Checkout</a>
+            <a href="{% url 'collections' %}" class="btn-secondary">Continue Shopping</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-cart">
+        <h2>Your cart is empty!</h2>
+        <p>Start adding some beautiful jewelry pieces.</p>
+        <a href="{% url 'collections' %}" class="btn">Shop Now</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
